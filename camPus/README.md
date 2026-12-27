@@ -33,6 +33,10 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 You can also use the Metro server output to open the app in a [development build](https://docs.expo.dev/develop/development-builds/introduction/), [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/), [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/), or [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo.
 You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
+## Campus sign-in
+
+The Silver Eureka login experience is organized under `src/features/auth`. Google sign-in is the first option; choosing it opens the organization ID and Student/Faculty role step before continuing. A dropdown selects the role, and email/password remains available as an alternate. This is a UI prototype with client-side validation only; authentication is not connected, and credentials are not sent or saved.
+
 ## Get a fresh project
 
 When you're ready, run:

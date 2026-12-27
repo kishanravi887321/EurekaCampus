@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Campus",
+    "name": "Silver Eureka",
     "slug": "campus",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "campus",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
     },
