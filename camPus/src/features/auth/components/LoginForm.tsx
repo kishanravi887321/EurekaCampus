@@ -4,16 +4,17 @@ import { Pressable, StyleSheet, Text, View, type TextInputProps } from 'react-na
 import { AuthTextField } from './AuthTextField';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { RoleDropdown } from './RoleDropdown';
-import type { CampusRole, LoginFeedback } from '../types';
+import type { CampusRole, LocalTestSession, LoginFeedback } from '../types';
 import { validateLoginCredentials, validateOrganizationId } from '../validation';
 
 type LoginFormProps = {
   wide: boolean;
+  onLocalSignIn: (session: LocalTestSession) => void;
 };
 
 type LoginStep = 'methods' | 'google' | 'email';
 
-export function LoginForm({ wide }: LoginFormProps) {
+export function LoginForm({ wide, onLocalSignIn }: LoginFormProps) {
   const [step, setStep] = useState<LoginStep>('methods');
   const [organizationId, setOrganizationId] = useState('');
   const [email, setEmail] = useState('');
@@ -39,10 +40,11 @@ export function LoginForm({ wide }: LoginFormProps) {
       return;
     }
 
-    setFeedback({
-      tone: 'info',
-      message:
-        'Email sign-in is UI-only for now. Your credentials were not sent or saved.',
+    onLocalSignIn({
+      organizationId: organizationId.trim(),
+      email: email.trim(),
+      role,
+      method: 'email',
     });
   };
 
@@ -53,10 +55,11 @@ export function LoginForm({ wide }: LoginFormProps) {
       return;
     }
 
-    setFeedback({
-      tone: 'info',
-      message:
-        'Google sign-in is UI-only for now. Configure OAuth and account verification to enable it.',
+    onLocalSignIn({
+      organizationId: organizationId.trim(),
+      email: null,
+      role,
+      method: 'google',
     });
   };
 
@@ -138,20 +141,10 @@ export function LoginForm({ wide }: LoginFormProps) {
           {feedback && (
             <View
               accessibilityLiveRegion="polite"
-              accessibilityRole={feedback.tone === 'error' ? 'alert' : 'text'}
-              style={[
-                styles.feedback,
-                feedback.tone === 'error' ? styles.feedbackError : styles.feedbackInfo,
-              ]}
+              accessibilityRole="alert"
+              style={[styles.feedback, styles.feedbackError]}
             >
-              <Text
-                style={[
-                  styles.feedbackText,
-                  feedback.tone === 'error' ? styles.feedbackErrorText : styles.feedbackInfoText,
-                ]}
-              >
-                {feedback.message}
-              </Text>
+              <Text style={[styles.feedbackText, styles.feedbackErrorText]}>{feedback.message}</Text>
             </View>
           )}
 
@@ -217,19 +210,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF4F3',
     borderColor: '#F2C8C3',
   },
-  feedbackInfo: {
-    backgroundColor: '#F1F5FF',
-    borderColor: '#CEDBFF',
-  },
   feedbackText: {
     fontSize: 12,
     lineHeight: 18,
   },
   feedbackErrorText: {
     color: '#9F3025',
-  },
-  feedbackInfoText: {
-    color: '#294A9E',
   },
   primaryButton: {
     alignItems: 'center',

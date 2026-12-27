@@ -10,8 +10,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BrandHeader } from '../components/BrandHeader';
 import { LoginForm } from '../components/LoginForm';
+import type { LocalTestSession } from '../types';
 
-export default function LoginScreen() {
+type LoginScreenProps = {
+  onLocalSignIn: (session: LocalTestSession) => void;
+};
+
+export default function LoginScreen({ onLocalSignIn }: LoginScreenProps) {
   const { width } = useWindowDimensions();
   const wide = width >= 700;
 
@@ -35,7 +40,7 @@ export default function LoginScreen() {
               ]}
             >
               <BrandHeader />
-              <LoginForm wide={wide} />
+              <LoginForm wide={wide} onLocalSignIn={onLocalSignIn} />
             </View>
           </View>
         </KeyboardAvoidingView>
