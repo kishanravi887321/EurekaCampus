@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "camPus",
-    "slug": "camPus",
+    "name": "Campus",
+    "slug": "campus",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
