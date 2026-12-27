@@ -10,19 +10,27 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Start the Metro development server
 
    ```bash
-   npx expo start
+   npm run metro
    ```
 
-In the output, you'll find options to open the app in a
+3. Open the app on a connected Android device or emulator
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   ```bash
+   npm run android
+   ```
 
+4. Build a local Android release APK for sharing with testers
+
+   ```bash
+   npm run local-app
+   ```
+
+   The APK is generated under `android/app/build/outputs/apk/release/`. Share the APK directly with testers; this does not publish the app to an app store.
+
+You can also use the Metro server output to open the app in a [development build](https://docs.expo.dev/develop/development-builds/introduction/), [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/), [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/), or [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo.
 You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
 ## Get a fresh project

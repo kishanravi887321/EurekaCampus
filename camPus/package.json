@@ -35,8 +35,10 @@
   },
   "scripts": {
     "start": "expo start",
+    "metro": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
+    "local-app": "expo run:android --variant release",
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint"
