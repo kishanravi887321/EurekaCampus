@@ -7,7 +7,14 @@ export type LoginCredentials = {
   role: CampusRole;
 };
 
+export type LocalTestSession = {
+  organizationId: string;
+  email: string | null;
+  role: CampusRole;
+  method: 'email' | 'google';
+};
+
 export type LoginFeedback = {
-  tone: 'error' | 'info';
+  tone: 'error';
   message: string;
 };

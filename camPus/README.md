@@ -35,7 +35,9 @@ You can start developing by editing the files inside the **src/app** directory. 
 
 ## Campus sign-in
 
-The Silver Eureka login experience is organized under `src/features/auth`. Google sign-in is the first option; choosing it opens the organization ID and Student/Faculty role step before continuing. A dropdown selects the role, and email/password remains available as an alternate. This is a UI prototype with client-side validation only; authentication is not connected, and credentials are not sent or saved.
+The Silver Eureka login experience is organized under `src/features/auth`. For local testing, valid email/password details or the Google flow create an in-memory demo session without contacting an authentication service. The session contains only the selected role, organization ID, and optional email; passwords are not stored. Logging out clears the session.
+
+Classroom pages and navigation are organized under `src/features/classroom`. The app includes an overview, classrooms, schedule, and profile, with a slide-out menu and bottom navigation.
 
 ## Get a fresh project
 
